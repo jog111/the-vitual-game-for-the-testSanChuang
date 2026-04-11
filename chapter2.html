@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>伴你云游 - 岭南印象园</title>
+    <meta name="keywords" content="岭南印象园，景点介绍，特色建筑，乙游风格">
+    <style>
+        /* ========== 全局基础样式 ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Microsoft YaHei", sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            background: linear-gradient(135deg, #e8d4b9 0%, #c9d1d6 100%); 
+            color: #5a4a38;
+        }
+
+        /* ========== 背景层样式 ========== */
+        .lingnan-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('首页背景图.png') center/cover no-repeat;
+            filter: blur(1px) brightness(0.95);
+            opacity: 0.9;
+            z-index: -2;
+        }
+
+        .bg-mask {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, rgba(232, 212, 185, 0.2) 0%, rgba(201, 209, 214, 0.15) 100%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* ========== 花瓣飘落效果========== */
+        #petals-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .petal {
+            position: absolute;
+            top: -20px; /* 初始位置在视口外上方 */
+            background: radial-gradient(circle at 30% 30%, #ffc8d2, #f5b888);
+            border-radius: 50% 0 50% 50%;
+            opacity: 0.7; /* 提高透明度，视觉更自然 */
+            pointer-events: none;
+            /* 移除初始random旋转（CSS不支持random()） */
+            transform: rotate(0deg);
+            /* 硬件加速，提升动画流畅度 */
+            will-change: transform, opacity;
+        }
+
+        /* 花瓣飘落动画（修复核心） */
+        @keyframes fall {
+            0% {
+                transform: translate(0, 0) rotate(0deg);
+                opacity: 0.7;
+            }
+            100% {
+                /* 改用固定偏移+随机初始位置，避免CSS random()失效 */
+                transform: translate(50px, 110vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* ========== 页面主要内容 =========== */
+        .w {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding: 10px 0;
+        }
+
+        .title h1 {
+            font-size: 36px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-shadow: 1px 1px 5px rgba(90, 74, 56, 0.4);
+            color: #00245a;
+            margin: 0;
+        }
+
+        .about a {
+            color: #7a5a48;
+            text-decoration: none;
+            margin-left: 8px;
+            padding: 5px 10px;
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            padding: 0 15px;
+            margin-bottom: 30px;
+        }
+
+        nav li {
+            margin: 0 5px;
+        }
+
+        nav a {
+            display: block;
+            padding: 12px 20px;
+            color: #5a4a38;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #9a488e;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 4px;
+        }
+
+        .line {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .line h2 {
+            font-size: 24px;
+            color: #7a5a48;
+            margin-right: 15px;
+        }
+
+        .line .d {
+            flex: 1;
+            height: 1px;
+            background: rgba(90, 74, 56, 0.3);
+        }
+
+        .notion video {
+            width: 200%; 
+            max-width: 700px;
+            height: auto;
+            border-radius: 16px;
+            display: block;
+            margin: 0 auto 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .director_introduce {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .director_introduce img {
+            flex: 1;
+            min-width: 300px;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .line_intro {
+            flex: 20;
+            min-width: 300px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 20px;
+            line-height: 1.8;
+        }
+
+        .story ul {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            list-style: none;
+            padding: 0;
+        }
+
+        .story li {
+            flex: 1 1 calc(25% - 15px);
+            min-width: 200px;
+        }
+
+        .story img {
+            width: 100%;
+            height: 200px;
+            border-radius: 12px;
+            object-fit: cover;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .story img:hover {
+            transform: scale(1.02);
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 50px;
+            color: #7a5a48;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+        }
+        .intro-text {
+                    font-size: 24px; /* 基础字体大小，可根据需要调整 */
+                    line-height: 1.8;
+                    color: #4a3535;
+                }
+    </style>
+</head>
+<body>
+    <div class="lingnan-bg"></div>
+    <div class="bg-mask"></div>
+    <div id="petals-container"></div>
+
+    <div class="w">
+        <!-- 原有内容保持不变 -->
+        <section class="title">
+            <div class="theme">
+                <h1>伴你云游</h1>
+            </div>
+            <div class="about">
+                <span>📌</span>
+                <a href="about.html">关于我们</a>
+            </div>
+        </section>
+
+        <nav>
+            <ul>
+                <li><a href="chapter2.html">首页</a></li>
+                <li><a href="story.html">景点介绍</a></li>
+                <li><a href="role.html">旅游攻略</a></li>
+                <li><a href="atlas.html">特色建筑</a></li>
+            </ul>
+        </nav>
+
+        <div class="notion">
+            <div class="line">
+                <h2>景区展示</h2>
+                <div class="d"></div>
+            </div>
+            <video controls loop poster="视频背景.png">
+                <source src="load/preview.mp4" type="video/mp4">
+                您的浏览器不支持视频播放
+            </video>
+        </div>
+
+        <div class="director">
+            <div class="line">
+                <h2>景区简介</h2>
+                <div class="d"></div>
+            </div>
+            <div class="director_introduce">
+                <img src="景区简介.jpg" alt="岭南印象园">
+                <div class="line_intro">
+                    <p class="intro-text">   岭南印象园中富有特色的街巷、宗祠和店铺等，充分展现了岭南传统文化的精华。园内是典型的岭南传统风格建筑群落，景区突出原生的岭南文化和乡土景观，复原岭南民间繁荣生活场景，顺应蓬勃发展的大城市周边旅游日益生活化的趋势，满足旅游需求，将成为以岭南建筑完整、民间文化深厚、田园乡村风情浓郁，融文化溯源、旅游观光、乡村度假、休闲娱乐等功能为一体的文化旅游大观园。成为现代人了解岭南古文化的窗口，岭南人回味溯源本土文化的沃土，外地人短时间了解岭南文化的课堂。</p>
+                </div>
+            </div>
+
+            <div class="story">
+                <ul>
+                    <li><img src="images/story1.jpg" alt="岭南印象园景点1"></li>
+                    <li><img src="images/story2.jpg" alt="岭南印象园景点2"></li>
+                    <li><img src="images/story3.jpg" alt="岭南印象园景点3"></li>
+                    <li><img src="images/story4.jpg" alt="岭南印象园景点4"></li>
+                </ul>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2026 | 岭南印象园 - 伴你云游</p>
+        </footer>
+    </div>
+
+    <script>
+        // ========== 花瓣飘落效果 ==========
+        function createPetals() {
+            const container = document.getElementById('petals-container');
+            const petalCount = 20;
+
+            for (let i = 0; i < petalCount; i++) {
+                createSinglePetal(container);
+            }
+        }
+
+        // 创建单个花瓣（优化循环逻辑）
+        function createSinglePetal(container) {
+            const petal = document.createElement('div');
+            petal.classList.add('petal');
+            
+            // 随机属性
+            const size = Math.random() * 8 + 8;
+            const leftPos = Math.random() * 100; // 随机水平位置（百分比）
+            const fallDuration = Math.random() * 6 + 6; // 6-12秒
+            const delay = Math.random() * 8; // 延迟时间
+            const rotateDeg = Math.random() * 360; // 随机初始旋转角度（移到JS实现）
+            const translateX = Math.random() * 100 - 50; // 随机左右偏移（-50到50px）
+
+            // 设置花瓣样式
+            petal.style.width = `${size}px`;
+            petal.style.height = `${size * 1.2}px`;
+            petal.style.left = `${leftPos}%`;
+            petal.style.transform = `rotate(${rotateDeg}deg)`;
+            // 动态设置动画（包含随机偏移）
+            petal.style.animation = `fall ${fallDuration}s linear ${delay}s infinite`;
+            // 重写动画关键帧的偏移（通过JS实现随机）
+            petal.style.setProperty('--translateX', `${translateX}px`);
+
+            container.appendChild(petal);
+
+            // 优化循环逻辑：动画结束后移除并重新创建
+            petal.addEventListener('animationend', () => {
+                petal.remove();
+                createSinglePetal(container);
+            });
+        }
+
+        // ========== 视差效果 ==========
+        function initParallax() {
+            const bg = document.querySelector('.lingnan-bg');
+            document.addEventListener('mousemove', (e) => {
+                const x = (e.clientX / window.innerWidth - 0.5) * 8;
+                const y = (e.clientY / window.innerHeight - 0.5) * 8;
+                bg.style.transform = `translate(${x}px, ${y}px)`;
+            });
+        }
+
+        // 页面加载完成后初始化
+        window.addEventListener('load', () => {
+            createPetals();
+            initParallax();
+        });
+    </script>
+</body>
+</html>

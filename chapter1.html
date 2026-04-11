@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>伴你云游 - 岭南印象园</title>
+    <meta name="keywords" content="岭南印象园，景点介绍，特色建筑，乙游风格">
+    <style>
+        /* ========== 全局基础样式 ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Microsoft YaHei", sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            background: linear-gradient(135deg, #e8d4b9 0%, #c9d1d6 100%); 
+            color: #5a4a38;
+        }
+
+        /* ========== 背景层样式 ========== */
+        .lingnan-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('首页背景图.png') center/cover no-repeat;
+            filter: blur(1px) brightness(0.95);
+            opacity: 0.9;
+            z-index: -2;
+        }
+
+        .bg-mask {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, rgba(232, 212, 185, 0.2) 0%, rgba(201, 209, 214, 0.15) 100%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* ========== 花瓣飘落效果========== */
+        #petals-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .petal {
+            position: absolute;
+            top: -20px; /* 初始位置在视口外上方 */
+            background: radial-gradient(circle at 30% 30%, #ffc8d2, #f5b888);
+            border-radius: 50% 0 50% 50%;
+            opacity: 0.7; /* 提高透明度，视觉更自然 */
+            pointer-events: none;
+            transform: rotate(0deg);
+            will-change: transform, opacity;
+        }
+
+        /* 花瓣飘落动画（修复核心） */
+        @keyframes fall {
+            0% {
+                transform: translate(0, 0) rotate(0deg);
+                opacity: 0.7;
+            }
+            100% {
+                transform: translate(50px, 110vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* ========== 页面主要内容 =========== */
+        .w {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding: 10px 0;
+        }
+
+        .title h1 {
+            font-size: 36px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-shadow: 1px 1px 5px rgba(90, 74, 56, 0.4);
+            color: #00245a;
+            margin: 0;
+        }
+
+        .about a {
+            color: #7a5a48;
+            text-decoration: none;
+            margin-left: 8px;
+            padding: 5px 10px;
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            padding: 0 15px;
+            margin-bottom: 30px;
+        }
+
+        nav li {
+            margin: 0 5px;
+        }
+
+        nav a {
+            display: block;
+            padding: 12px 20px;
+            color: #5a4a38;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #9a488e;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 4px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 50px;
+            color: #7a5a48;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+        }
+        
+        .intro-text {
+            font-size: 24px;
+            line-height: 1.8;
+            color: #4a3535;
+        }
+
+        /* 大标题样式（一级标题） */
+        h1 {
+            font-size: 0.7cm;                   
+            font-weight: 600;
+            text-align: left;                 
+            letter-spacing: 2px;                 
+            line-height: 0.5;                    
+            text-shadow: 2px 2px 8px rgba(40, 30, 67, 0.6); 
+            color: rgba(140, 8, 166, 0.865);                        
+            margin: 0.5cm;                            
+        }
+
+        /* ========== 攻略手册 部分布局 ========== */
+        .team {
+            margin: 50px 0;
+        }
+        .team .line {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .team .line h2 {
+            font-size: 28px;
+            color: #270267;
+            display: inline-block;
+            position: relative;
+        }
+        .team .line h2::after {
+            content: "";
+            position: absolute;
+            bottom: -8px;
+            left: 10%;
+            width: 80%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #8c08a6, transparent);
+        }
+        .team ul {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+        .team li {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            background: transparent;
+            padding: 0;
+            box-shadow: none;
+            transition: none;
+        }
+        /* 攻略气泡 - 内容容器 */
+        .grow {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        /* 攻略气泡 - 姓名标签 */
+        .guide-name {
+            font-size: 16px;
+            font-weight: bold;
+            color: #fff;
+            background: linear-gradient(90deg, #124fa3, #c06bc1);
+            padding: 5px 15px;
+            border-radius: 20px;
+            display: inline-block;
+            box-shadow: 0 2px 8px rgba(12, 110, 190, 0.3);
+        }
+        /* 攻略气泡 - 文本框 */
+        .guide-bubble {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px 20px 20px 5px; /* 乙游气泡圆角样式 */
+            padding: 20px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+        /* 气泡小尾巴 */
+        .guide-bubble::before {
+            content: "";
+            position: absolute;
+            left: -15px;
+            top: 20px;
+            width: 0;
+            height: 0;
+            border-top: 15px solid transparent;
+            border-right: 15px solid rgba(255, 255, 255, 0.9);
+            border-bottom: 15px solid transparent;
+        }
+        .guide-bubble h2 {
+            font-size: 20px;
+            color: #270267;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+        .guide-bubble p {
+            font-size: 16px;
+            line-height: 1.7;
+            color: #4a3535;
+            text-align: justify;
+        }
+        /* 攻略配图样式调整 */
+        .team li img {
+            display: none;
+            width: 30%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+            margin-top: 20px;
+        }
+
+        /* ========== 乙游剧情互动模块样式 ========== */
+        
+        .game-story-section {
+            margin: 60px 0;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+        }
+        .game-story-section h3 {
+            font-size: 26px;
+            color: #270267;
+            text-align: center;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+        .game-dialogue-container {
+            position: relative;
+            width: 100%;
+            height: 600px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        }
+        .dialogue-bg {
+            width: 100%;
+            height: 100%;
+            object-fit: fill;
+        }
+
+        /* 对话框：淡入动画 */
+        .dialogue-box {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 720px;
+            background: rgba(255, 255, 255, 0.96);
+            border-radius: 18px;
+            padding: 18px 22px;
+            display: flex;
+            gap: 16px;
+            backdrop-filter: blur(6px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            animation: dialogueFadeIn 0.5s ease forwards;
+        }
+        @keyframes dialogueFadeIn {
+            from { opacity: 0; transform: translate(-50%, 20px); }
+            to   { opacity: 1; transform: translate(-50%, 0); }
+        }
+
+        .dialogue-avatar {
+            width: 66px;
+            height: 66px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid #fff;
+            flex-shrink: 0;
+            box-shadow: 0 4px 10px rgba(140,8,166,0.2);
+        }
+        .dialogue-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .character-name {
+            font-size: 15px;
+            font-weight: bold;
+            color: #fff;
+            background: linear-gradient(90deg, #8c08a6, #c06bc1);
+            padding: 4px 12px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 8px;
+            box-shadow: 0 2px 6px rgba(140,8,166,0.2);
+        }
+        .dialogue-text {
+            font-size: 17px;
+            line-height: 1.7;
+            color: #333;
+            min-height: 26px;
+        }
+
+        /* 按钮：乙游柔软微动效果 */
+        .dialogue-buttons {
+            position: absolute;
+            bottom: 24px;
+            left: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 10;
+        }
+        .dialogue-btn {
+            background: rgba(0, 0, 0, 0.35);
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.5);
+            padding: 10px 18px;
+            border-radius: 22px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(4px);
+            font-size: 14px;
+        }
+        .dialogue-btn:hover {
+            background: rgba(140, 8, 166, 0.6);
+            transform: scale(1.06);
+            border-color: #fff;
+        }
+        .dialogue-btn:active {
+            transform: scale(0.96);
+        }
+        /* 响应式适配：手机端 */
+        @media (max-width: 768px) {
+            /* 攻略气泡响应式 */
+            .team li {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            .guide-avatar {
+                margin-bottom: 10px;
+            }
+            .guide-bubble::before {
+                left: 50%;
+                top: -15px;
+                transform: translateX(-50%);
+                border-left: 15px solid transparent;
+                border-right: 15px solid transparent;
+                border-bottom: 15px solid rgba(255, 255, 255, 0.9);
+                border-top: 0;
+            }
+            .guide-bubble p {
+                text-align: left;
+            }
+            
+            /* 剧情互动响应式 */
+            .game-dialogue-container {
+                height: 300px;
+            }
+            .dialogue-box {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            .dialogue-buttons {
+                flex-direction: row;
+                bottom: 100px;
+                left: 50%;
+                transform: translateX(-50%);
+            }
+        }
+        @media (max-width: 480px) {
+            .guide-bubble {
+                padding: 15px;
+            }
+            .guide-bubble h2 {
+                font-size: 18px;
+            }
+            .guide-bubble p {
+                font-size: 14px;
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <div class="lingnan-bg"></div>
+    <div class="bg-mask"></div>
+    <div id="petals-container"></div>
+
+    <div class="w">
+        <section class="title">
+            <div class="theme">
+                <h1>伴你云游</h1>
+            </div>
+            <div class="about">
+                <span>📌</span>
+                <a href="about.html">关于我们</a>
+            </div>
+        </section>
+
+        <nav>
+            <ul>
+                <li><a href="chapter2.html">首页</a></li>
+                <li><a href="story.html">景点介绍</a></li>
+                <li><a href="role.html">旅游攻略</a></li>
+                <li><a href="atlas.html">特色建筑</a></li>
+            </ul>
+        </nav>
+
+<div class="team">
+      <div class="line">
+        <h2>攻略手册</h2>
+        <div class="d"></div>
+      </div>
+      <ul>
+        <!-- 自驾游指南（气泡化） -->
+        <li>
+          <!-- 攻略角色头像 -->
+          <div class="guide-avatar">
+          </div>
+          <div class="grow">
+            <div class="guide-name">阿琛</div>
+            <div class="guide-bubble">
+                <h2>自驾游指南</h2>
+                <p>①广州出发：环城高速(仑头)-南沙港快速(大学城)-广州大学城-岭南印象园
+                <br>②东莞、深圳出发：广深高速(太平)-虎门大桥-京珠高速(黄阁)-南沙港快速(大学城)-广州大学城-岭南印象园
+                <br>③中山、珠海出发：京珠高速(黄阁)-南沙港快速(大学城)-广州大学城-岭南印象园</p>
+            </div>
+          </div>
+          <img src="./男生头像.jpg" alt="自驾游指南配图">
+        </li>
+        
+        <!-- 鉴赏指引（气泡化） -->
+        <li>
+          <div class="guide-avatar">
+          </div>
+          <div class="grow">
+            <div class="guide-name">阿琛</div>
+            <div class="guide-bubble">
+                <h2>鉴赏指引</h2>
+                <p>民居依水而建，或窄门高屋，或镬耳高墙，壮观的蚝壳墙、精致的满洲窗，小溪蜿蜒，处处散发着岭南水乡的韵味。整个景区汇集了你对岭南古老家园所有的想像：小院、古街、祠堂、戏台、比武台、牌坊、老榕树、大池塘，有回到那段历史的感觉，给人一种浓浓的怀旧情怀。</p>
+            </div>
+          </div>
+          <img src="男生头像.jpg" alt="鉴赏指引配图">
+        </li>
+        
+        <!-- 用餐指南（气泡化） -->
+        <li>
+          <div class="guide-avatar">
+          </div>
+          <div class="grow">
+            <div class="guide-name">阿琛</div>
+            <div class="guide-bubble">
+                <h2>用餐指南</h2>
+                <p>这里和很多古村镇一样，有非常多的小吃，只是这里的小吃都是岭南特色，比如牛腩粉、竹升面、艇仔粥、钵仔糕，除外还可以享用南信双皮奶、沙湾姜撞奶、各式糖水等。另外中午一般都很多人，如果不是特别饿，可以等到两点左右，过了午市时间再去吃。</p>
+            </div>
+          </div>
+          <img src="男生头像.jpg" alt="用餐指南配图">
+        </li>
+        
+        <!-- 收费（气泡化） -->
+        <li>
+          <div class="guide-avatar">
+          </div>
+          <div class="grow">
+            <div class="guide-name">阿琛</div>
+            <div class="guide-bubble">
+                <h2>收费</h2>
+                <p>岭南印象园成人票60元；学生/教师票40元；家庭票150元。60岁至69岁老人、1.2米(含)至1.5米(不含)的儿童、研究生及以下学历的全日制学生、在校教师凭教师证购买半价票；</p>
+            </div>
+          </div>
+          <img src="男生头像.jpg" alt="收费标准配图">
+        </li>
+      </ul>             
+
+      <!-- ========== 乙游剧情互动模块 ========== -->
+      <div class="game-story-section">
+          <h3>✨ 岭南剧情互动 ✨</h3>
+          <div class="game-dialogue-container">
+              <!-- 替换为你的人物背景图 -->
+              <img src="images/interact1.jpg" alt="剧情背景" class="dialogue-bg">
+              
+              <!-- 剧情按钮（左下角） -->
+              <div class="dialogue-buttons">
+                  <button class="dialogue-btn" id="continueBtn">继续剧情</button>
+                  <button class="dialogue-btn" id="exitBtn">退出剧情</button>
+              </div>
+
+              <!-- 对话气泡 -->
+              <div class="dialogue-box" id="dialogueBox">
+                  <div class="dialogue-avatar">
+                      <!-- 替换为角色头像 -->
+                      <img src="男生头像.jpg" alt="角色头像">
+                  </div>
+                  <div class="dialogue-content">
+                      <div class="character-name">阿琛</div>
+                      <div class="dialogue-text" id="dialogueText">
+                          这里就是岭南印象园最有特色的镬耳屋啦，要不要我带你慢慢逛逛？
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </div>
+    </div>
+
+        <!-- 尾部 -->
+        <footer>
+            <div class="w">
+                <p>&copy; 2025|岭南印象园</p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // ========== 花瓣飘落效果 ==========
+        function createPetals() {
+            const container = document.getElementById('petals-container');
+            const petalCount = 20;
+
+            for (let i = 0; i < petalCount; i++) {
+                createSinglePetal(container);
+            }
+        }
+
+        // 创建单个花瓣（逻辑完全不变）
+        function createSinglePetal(container) {
+            const petal = document.createElement('div');
+            petal.classList.add('petal');
+            
+            // 随机属性
+            const size = Math.random() * 8 + 8;
+            const leftPos = Math.random() * 100; // 随机水平位置（百分比）
+            const fallDuration = Math.random() * 6 + 6; // 6-12秒
+            const delay = Math.random() * 8; // 延迟时间
+            const rotateDeg = Math.random() * 360; // 随机初始旋转角度
+
+            // 设置花瓣样式
+            petal.style.width = `${size}px`;
+            petal.style.height = `${size * 1.2}px`;
+            petal.style.left = `${leftPos}%`;
+            petal.style.transform = `rotate(${rotateDeg}deg)`;
+            petal.style.animation = `fall ${fallDuration}s linear ${delay}s infinite`;
+
+            container.appendChild(petal);
+
+            // 动画结束后移除并重新创建
+            petal.addEventListener('animationend', () => {
+                petal.remove();
+                createSinglePetal(container);
+            });
+        }
+
+        // ========== 视差效果 ==========
+        function initParallax() {
+            const bg = document.querySelector('.lingnan-bg');
+            document.addEventListener('mousemove', (e) => {
+                const x = (e.clientX / window.innerWidth - 0.5) * 8;
+                const y = (e.clientY / window.innerHeight - 0.5) * 8;
+                bg.style.transform = `translate(${x}px, ${y}px)`;
+            });
+        }
+
+        // ========== 乙游剧情互动逻辑 ==========
+        const storyDialogues = [
+            {
+                name: "阿琛",
+                text: "这里就是岭南印象园最有特色的镬耳屋啦，要不要我带你慢慢逛逛？",
+                avatar: "男生头像.jpg",
+                background: "images/interact1.jpg"
+            },
+            {
+                name: "阿琛",
+                text: "镬耳屋的设计特别有讲究，不仅美观，还能通风散热，是岭南建筑的精髓哦～",
+                avatar: "男生头像.jpg",
+                background: "images/bg2.jpg"
+            },
+            {
+                name: "阿琛",
+                text: "走，我带你去尝尝这里最地道的双皮奶，保证不会让你失望～",
+                avatar: "男生头像.jpg",
+                background: "images/bg3.jpg"
+            }
+        ];
+
+        let currentIndex = 0;
+        let isTyping = false; // 逐字打印中
+        let canClick = true;  // 防狂点
+
+        const continueBtn = document.getElementById('continueBtn');
+        const exitBtn = document.getElementById('exitBtn');
+        const dialogueBox = document.getElementById('dialogueBox');
+        const dialogueText = document.getElementById('dialogueText');
+        const characterName = document.querySelector('.character-name');
+        const avatarImg = document.querySelector('.dialogue-avatar img');
+        const dialogueBg = document.querySelector('.dialogue-bg');
+        const gameContainer = document.querySelector('.game-dialogue-container');
+
+        // 逐字打印效果
+        function typeText(text, callback) {
+            isTyping = true;
+            dialogueText.textContent = "";
+            let i = 0;
+            const speed = 32; // 打字速度
+            function typing() {
+                if (i < text.length) {
+                    dialogueText.textContent += text.charAt(i);
+                    i++;
+                    setTimeout(typing, speed);
+                } else {
+                    isTyping = false;
+                    callback?.();
+                }
+            }
+            typing();
+        }
+
+        // 更新对话
+        function updateDialogue() {
+            if (!canClick || isTyping) return;
+            if (currentIndex >= storyDialogues.length) {
+                continueBtn.disabled = true;
+                continueBtn.textContent = "剧情结束";
+                return;
+            }
+            canClick = false;
+            const data = storyDialogues[currentIndex];
+            characterName.textContent = data.name;
+            avatarImg.src = data.avatar;
+            if (data.background) {
+                dialogueBg.src = data.background;
+            }
+            typeText(data.text, () => {
+                canClick = true;
+                currentIndex++;
+            });
+        }
+
+        // 退出剧情
+        function exitDialogue() {
+            dialogueBox.style.animation = "dialogueFadeIn 0.4s ease reverse forwards";
+            setTimeout(() => {
+                dialogueBox.style.display = 'none';
+            }, 400);
+            continueBtn.disabled = true;
+            exitBtn.disabled = true;
+        }
+
+        // 点击任意空白处继续（乙游标配）
+        gameContainer.addEventListener('click', (e) => {
+            if (e.target === gameContainer || e.target === document.querySelector('.dialogue-bg')) {
+                updateDialogue();
+            }
+        });
+
+        continueBtn.addEventListener('click', updateDialogue);
+        exitBtn.addEventListener('click', exitDialogue);
+
+        // 初始化
+        window.addEventListener('load', () => {
+            createPetals();
+            initParallax();
+            updateDialogue();
+        });
+    </script>
+</body>
+</html>

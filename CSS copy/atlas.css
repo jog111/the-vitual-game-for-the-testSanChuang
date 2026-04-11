@@ -1,0 +1,42 @@
+.bg {
+  background: 
+    linear-gradient(rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.2)),
+    url(../images/bg4.jpg) center/cover;
+  /* 第一个参数是透明度叠加，第二个是背景图片 */
+  min-height: 500px;
+}
+
+.atlas ul li {
+  width: 425px;
+  height: 300px;
+  overflow: hidden;
+  margin: 40px 0 0 50px;
+  float: left;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+
+ 
+}
+
+nav ul li:nth-child(4) a{
+  display: inline-block;
+  width: 250px;
+  background-color: #f4e0ae ;
+  color:rgba(0, 0, 0, 0.7)
+}
+
+
+.atlas ul li img {
+  height: 300px;
+  transition: all 0.3s ease;
+ 
+
+}
+.atlas ul li:nth-child(6) img {
+  width:100%;
+ 
+
+}
+
+.atlas ul li img:hover {
+  transform: scale(1.1);
+}

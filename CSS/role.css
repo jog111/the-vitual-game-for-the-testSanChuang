@@ -1,0 +1,105 @@
+.main_roles {
+  display: inline-block;
+  width: 1000px;
+   background-color: #ecebce; 
+}
+
+
+.main_roles ul {
+  display: inline-block;
+  width: 780px;
+  margin-left: 110px;
+  padding-bottom: 20px;
+
+}
+
+ .main_roles ul li {
+  width:130px;
+  height: 150px;
+  float: left;
+  overflow: hidden;
+  transition: all 0.3s ease;
+
+  
+ }
+ .main_roles ul li .caption {
+  font-size: 13px;
+  text-align: center;
+  margin-top: 5px;
+  color: rgb(21, 21, 21);
+  font-weight: 600;
+ }
+
+.main_roles ul li img {
+  margin-top: 25px;
+  margin-left:25px;
+  width: 80px;
+  height: 80px;
+  border-radius:50%;
+  border: 1px solid #111111;
+  transition: all 0.3s ease;
+ }
+
+.main_roles ul li:hover {
+  transform: scale(1.5);
+  
+}
+nav ul li:nth-child(3) a{
+  display: inline-block;
+  width: 250px;
+  background-color: #f4e0ae ;
+  color:rgba(0, 0, 0, 0.7)
+}
+
+/* .main_roles ul li img:hover {
+  transform: scale(1.2);
+} */
+
+
+
+ .team {
+  display: inline-block;
+  background-color: #f6f1dc;
+  padding-bottom: 20px;
+ }
+
+
+ .team ul li {
+  width: 470px;
+  height: 200px;
+  background-color: #fff;
+  border-radius: 10px;
+  float: left;
+  margin: 20px 0 0 20px;
+  overflow: hidden;
+ }
+
+ .team ul li .grow {
+
+   color: #333;
+   margin-left: 15px;
+   padding-right: 10px;
+ }
+
+  .team ul li .grow h2 {
+    margin-bottom: 10px;
+    color: #815d0b;
+    padding-top: 10px;
+  }
+
+   .team ul li .grow p {
+      font-size: 13px;
+      margin-bottom: 10px;
+   }
+
+
+
+  .team ul li img {
+    float: left;
+    height: 200px;
+    width: 200px;
+    margin-right: 20px;
+  }
+
+
+

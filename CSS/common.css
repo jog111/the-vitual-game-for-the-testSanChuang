@@ -1,0 +1,136 @@
+@font-face {
+  font-family: 'iconfont';
+  src: url('../fonts/download/font_egcdv9d4n24/iconfont.ttf') format('truetype');
+}
+
+.iconfont {
+  font-family: "iconfont" !important;
+  font-size: 12px;
+  font-style: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.about .iconfont {
+  font-size: 13px !important;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+
+.w {
+  width: 1000px;
+  margin: 0 auto;
+}
+
+
+.title {
+  position: relative;
+  height: 80px;
+  background-color: #ecaac6;
+}
+
+
+.theme {
+  position: absolute;
+  width: 200px;
+  height: 60px;
+
+  float: left;
+  margin-top: 10px;
+  margin-left: 400px;
+  overflow: hidden;
+}
+
+.title .theme img {
+
+  height: 60px;
+}
+
+.about {
+  width: 100px;
+  height: 30px;
+  float: right;
+  line-height: 30px;
+  /*居中对齐 */
+  text-align: center;
+  /*居中对齐 */
+  margin-top: 25px;
+  margin-right: 10px;
+}
+
+/* .about::after {
+  content: "\e64c";
+  font-family: 'icomoon';
+  margin-left: 6px;
+} */
+
+nav {
+  height: 40px;
+  background-color: rgba(150, 192, 245, 0.806);
+}
+
+nav ul li {
+  width: 250px;
+  line-height: 40px;
+  /*居中对齐 */
+  text-align: center;
+  /*居中对齐 */
+  font-size: 18px;
+  float: left;
+}
+
+
+nav ul li a {
+  display: inline-block;
+  width: 250px;
+  color: #0e0548;
+}
+
+
+
+
+nav ul li:hover {
+  background-color: #a2cff4;
+  transition: all 0.3s ease;
+}
+
+nav ul li:hover a {
+  color: rgba(0, 0, 0, 0.7)
+}
+
+.line {
+  height: 60px;
+  padding-top: 30px;
+  text-align: center;
+  /*居中对齐 */
+  /* background-color:#D2C4B2 ; */
+  color: #222222;
+
+}
+
+.d {
+  width: 80px;
+  height: 2px;
+  background-color: rgb(4, 134, 58);
+  margin-left: 460px;
+}
+
+.line_intro p {
+  padding: 20px 20px 0 20px;
+  text-indent: 2em;
+
+  color: #242222;
+  font-size: 18px;
+}
+
+footer {
+  margin-top: 60px;
+  height: 40px;
+  display: inline-block;
+  background-color: #ecaac6;
+  line-height: 40px;
+  /*居中对齐 */
+  text-align: center;
+  /*居中对齐 */
+}

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>伴你云游</title>
+            <meta name="keywords" content="景点介绍，特色建筑">
+            <link rel="stylesheet" href="CSS/base.css">
+            <link rel="stylesheet" href="CSS/common.css">
+            <link rel="stylesheet" href="CSS/first.css">
+            <link rel="stylesheet" href="fonts/download/font_egcdv9d4n24/iconfont.css">
+    <style>
+        /* 全局重置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Microsoft YaHei", sans-serif;
+            overflow: hidden;
+            height: 100vh;
+            position: relative;
+        }
+
+        /* 1. 岭南柔雾渐变背景（可替换为你生成的背景图） */
+        .lingnan-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('岭南印象园1.jpg') center/cover no-repeat;
+            filter: blur(1px);
+            z-index: -3;
+        }
+
+
+        /* 3. 主内容区（模拟你的岭南印象园插画） */
+        .main-content {
+            position: fixe;
+            z-index: 1;
+            width: 50%;
+            max-width: 1200px;
+            height: 90vh;
+            margin: 5vh auto;
+            background: url('乙游地图背景图片.png') center/cover no-repeat;
+            border-radius: 30px;
+            /* 关键：边缘羽化融合，解决突兀感 */
+            box-shadow: 
+                0 0 60px 40px rgba(253, 242, 233, 0.9),
+                0 0 120px 80px rgba(232, 244, 248, 0.7);
+            overflow: hidden;
+        }
+
+        /* 5. 花瓣飘落容器 */
+        #petals-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* 单瓣木棉花样式 */
+        .petal {
+            position: absolute;
+            top: -10%;
+            width: 15px;
+            height: 20px;
+            background: radial-gradient(circle at 30% 30%, #ff6b6b, #ee5a5a);
+            border-radius: 50% 0 50% 50%;
+            opacity: 0.7;
+            pointer-events: none;
+            animation: fall linear infinite;
+        }
+
+        /* 飘落动画 */
+        @keyframes fall {
+            0% {
+                transform: translate(0, 0) rotate(0deg);
+                opacity: 0.8;
+            }
+            100% {
+                transform: translate(100px, 110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+
+
+</head>
+<div class="w">
+  <section class="title">
+    <div class="theme">
+      <h1>伴你云游</h1>
+    </div>
+    <div class="about">
+      <span class="iconfont">&#xe64c;</span>
+      <a href="about.html">关于我们</a>
+    </div>
+  </section>
+  <!-- 导航栏 -->
+  <nav>
+    <ul>
+      <li><a href="chapter2.html">首页</a></li>
+      <li><a href="story.html">景点介绍</a></li>
+      
+        <li><a href="role.html">旅游攻略</a></li>
+      <li><a href="atlas.html">特色建筑</a></li>
+    </ul>
+  </nav>
+  <!-- 预告 -->
+  <div class="notion">
+    <div class="line">
+      <h2>景区展示</h2>
+      <div class="d"></div>
+    </div>
+
+    <!-- autoplay="autoplay" muted="muted" -->
+    <video width="700" height="400" controls   loop="loop" poster="背景图片岭南印象园.jpg">
+      <source src="load/preview.mp4" type="video/mp4"  >
+      <source src="load/preview.mp4" type="video/ogg" >
+    </video>
+  </div>
+
+  <!--导演介绍 -->
+  <div class="director">
+    <div class="line">
+      <h2>景区简介</h2>
+      <div class="d"></div>
+    </div>
+    <div class="director_introduce">
+      <img src="景区简介.jpg" alt="">
+      <div class="line_intro">
+        <p>岭南印象园中富有特色的街巷、宗祠和店铺等，
+          充分展现了岭南传统文化的精华。园内是典型的岭南传统风格建筑群落，
+          景区突出原生的岭南文化和乡土景观，复原岭南民间繁荣生活场景，
+          应蓬勃发展的大城市周边旅游日益生活化的趋势，
+          旅游需求，将成为以岭南建筑完整、民间文化深厚、
+          田园乡村风情浓郁，融文化溯源、旅游观光、乡村度假、休闲娱乐等功能为一体的文化旅游大观园。
+          成为现代人了解岭南古文化的窗口，岭南人回味溯源本土文化的沃土，外地人短时间了解岭南文化的课堂。</p>
+      </div>
+    </div>
+
+
+    <!-- 励志文案 -->
+    <div class="story">
+      <ul>
+        <li><img src="images/story1.jpg" alt=""></li>
+        <li><img src="images/story2.jpg" alt=""></li>
+        <li><img src="images/story3.jpg" alt=""></li>
+        <li><img src="images/story4.jpg" alt=""></li>
+        <li><img src="images/story5.jpg" alt=""></li>
+      </ul>
+    </div>
+
+  </div>
+<style>
+  /* 大标题样式（一级标题） */
+        h1 {
+            font-size: 0.7cm;                    /* 用厘米单位，但建议用rem或vw，这里保留你喜欢的尺寸 */
+            font-weight: 600;
+            text-align: left;                 /* 文字居中 */
+            letter-spacing: 2px;                 /* 字间距 */
+            line-height: 0.5;                    /* 行高 */
+            text-shadow: 2px 2px 8px rgba(40, 30, 67, 0.6); /* 黑色阴影，让文字在背景上更清晰 */
+            color: rgba(140, 8, 166, 0.865);                        /* 文字颜色为白色，与阴影搭配 */
+            margin: 0.5cm;                            /* 移除默认外边距 */
+        }
+</style>
+  <footer>
+    <div class="w">
+       <p>&copy; 2025|岭南印象园</p>
+    </div>  
+  </footer>
+
+</div>
+
+<body>
+    <!-- 背景层 -->
+    <div class="lingnan-bg" id="parallaxBg"></div>
+    <div class="lingnan-silhouette"></div>
+
+    <!-- 花瓣容器 -->
+    <div id="petals-container"></div>
+
+    <!-- 主内容区 -->
+    <div class="main-content">
+        <!-- 替换为你的实际插画内容 -->
+        <a href="chapter2.html" class="start-btn">点击开始游览吧！</a>
+    </div>
+
+    <script>
+        // 1. 木棉花瓣飘落效果
+        function createPetals() {
+            const container = document.getElementById('petals-container');
+            const petalCount = 25; // 花瓣数量，可调整
+
+            for (let i = 0; i < petalCount; i++) {
+                const petal = document.createElement('div');
+                petal.classList.add('petal');
+                
+                // 随机大小、位置、动画时长
+                const size = Math.random() * 10 + 10;
+                petal.style.width = `${size}px`;
+                petal.style.height = `${size * 1.3}px`;
+                petal.style.left = `${Math.random() * 100}vw`;
+                petal.style.animationDuration = `${Math.random() * 5 + 8}s`;
+                petal.style.animationDelay = `${Math.random() * 5}s`;
+                
+                // 随机左右飘动
+                const sway = Math.random() * 100 - 50;
+                petal.style.setProperty('--sway', `${sway}px`);
+                petal.style.animationName = 'fall';
+                
+                container.appendChild(petal);
+            }
+        }
+
+        // 初始化
+        window.addEventListener('load', () => {
+            createPetals();
+            initParallax();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+
+nav ul li:nth-child(1) a{
+  display: inline-block;
+  width: 250px;
+  background-color: #d689bb ;
+  color:rgba(0, 0, 0, 0.7)
+}
+
+.notion {
+  height: 500px;
+   background-image: linear-gradient(rgba(8, 8, 8, 0.3), rgba(11, 11, 11, 0.3)),
+  url(../images/b01.jpg);
+  background-repeat: no-repeat;
+  background-size:  1000px 500px;
+}
+video {
+  margin-top: 40px;
+  margin-left: 150px;
+  margin-bottom: 100px;
+}
+
+
+
+.director {
+    background-color:#ebecd6;
+}
+
+.director_introduce {
+
+  height: 190px;
+  /* background-color: #DFDAD3; */
+  background-color:#ebecd6;
+
+
+}
+
+
+.director_introduce img{
+
+  width: 120px;
+  height: 150px;
+  margin-top: 20px;
+  margin-left: 20px;
+  margin-right: 20px;
+  float: left;
+
+}
+
+
+.story {
+  /* height: 300px; */
+  margin-bottom: 20px;
+}
+
+.story ul li {
+  width: 150px;
+  height: 200px;
+  float: left;
+  margin: 40px 0 0 41px;
+  transition: all 0.3s ease;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+
+}
+.story ul li img{
+  width: 150px;
+  height: 200px;
+}
+
+
+.story ul li:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+      z-index: 10;
+      transition: all 0.3s ease;
+      transform: scale(1.2);
+    }

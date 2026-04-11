@@ -1,0 +1,66 @@
+.bg {
+  background: 
+    linear-gradient(rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.3)),
+    url(../images/bg1.jpg) center/cover;
+  /* 第一个参数是透明度叠加，第二个是背景图片 */
+  min-height: 500px;
+}
+
+nav ul li:nth-child(2) a{
+  display: inline-block;
+  width: 250px;
+  background-color: #f4e0ae ;
+  color:rgba(0, 0, 0, 0.7)
+}
+
+.case1 {
+  padding: 25px 15px 0px 25px;
+ 
+  margin-top: 40px;
+  height: 250px;
+  width: 800px;
+  background-color: bisque;
+  border-top-right-radius: 30px;
+  border-bottom-right-radius: 30px;
+   box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+
+}
+.case2 {
+  padding: 25px 25px 0px 15px;
+  margin-top: 40px;
+  height: 250px;
+  width: 800px;
+  margin-left: 200px;
+  background-color: rgb(207, 233, 190);
+  border-top-left-radius: 30px;
+  border-bottom-left-radius: 30px;
+   box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+}
+.w {
+  width: 1000px;
+  margin:0 auto;
+  /* background-color: #f7e1c1; */
+}
+
+
+.case2 img {
+  float:right;
+  height: 200px;
+  width: 450px;
+  margin-left: 20px;
+
+}
+
+.case1 img {
+  float:left;
+  height: 200px;
+  width: 450px;
+  margin-right: 20px;
+
+}
+
+.storytelling p {
+ font-size: 13px; 
+ text-indent: 2em; 
+}
+

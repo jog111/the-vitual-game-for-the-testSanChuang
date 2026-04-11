@@ -1,0 +1,111 @@
+@media (max-width: 600px) {
+  .form-card {
+    padding: 30px 20px;
+  }
+
+  h2 {
+    font-size: 24px;
+  }
+}
+
+.why {
+  height: 300px;
+  background-color:#f4f3ef;
+}
+
+.connection {
+  background-color: #ece3cd;
+  padding-bottom: 40px;
+}
+
+
+
+
+.container {
+  width: 500px;
+  margin-left: 250px;
+  padding-top: 20px;
+}
+
+.form-card {
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+  padding: 40px;
+  transition: transform 0.3s ease;
+}
+
+
+
+.form-group {
+  margin-bottom: 25px;
+  position: relative;
+}
+
+label {
+  display: block;
+  margin-bottom: 8px;
+  color: #e86ad3;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 15px;
+  border: 2px solid #e1e5ee;
+  border-radius: 10px;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  outline: none;
+}
+
+input:focus,
+textarea:focus {
+  border-color: #ec69ba;
+  box-shadow: 0 0 0 3px rgba(77, 124, 254, 0.1);
+}
+
+textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.submit-btn {
+  background: linear-gradient(to right, #9ad662, #e2c15e);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 16px;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  width: 100%;
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 15px rgba(37, 117, 252, 0.4);
+}
+.why_line{
+  padding:20px 40px 0 40px ;
+}
+.why_line p {
+  font-size: 15px;
+  text-indent: 2em; 
+}
+
+.submit-btn:hover {
+  background: linear-gradient(to right, #55adda, #41d4bc);
+  box-shadow: 0 7px 20px rgba(37, 117, 252, 0.6);
+  transform: translateY(-2px);
+}
+
+.submit-btn:active {
+  transform: translateY(1px);
+}
+
+.icon {
+  position: absolute;
+  right: 15px;
+  top: 40px;
+  color: #999;
+}
